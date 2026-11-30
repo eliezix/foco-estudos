@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Cronômetro Pomodoro Online, Calculadora ENEM e Planner de Estudos 2026</title>
+<meta name="description" content="Organize seus estudos com Cronômetro Pomodoro, calcule sua média no ENEM e controle suas revisões grátis no celular.">
+<meta name="theme-color" content="#2563eb">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='67' font-size='52' font-weight='bold' text-anchor='middle' fill='%23ffffff'>🎯</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232563eb'/><text x='50' y='67' font-size='52' font-weight='bold' text-anchor='middle' fill='%23ffffff'>🎯</text></svg>">
+<link rel="manifest" href="data:application/manifest+json,{&quot;name&quot;:&quot;Foco &amp; Estudos Pro&quot;,&quot;short_name&quot;:&quot;Foco Estudos&quot;,&quot;start_url&quot;:&quot;.&quot;,&quot;display&quot;:&quot;standalone&quot;,&quot;background_color&quot;:&quot;#070b14&quot;,&quot;theme_color&quot;:&quot;#2563eb&quot;,&quot;icons&quot;:[{&quot;src&quot;:&quot;data:image/svg+xml,%3Csvg xmlns='http://w3.org' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%232563eb'/%3E%3Ctext x='50' y='67' font-size='52' text-anchor='middle'%3E%F0%9F%8E%AF%3C/text%3E%3C/svg%3E&quot;,&quot;sizes&quot;:&quot;512x512&quot;,&quot;type&quot;:&quot;image/svg+xml&quot;}]}">
+<style>
+  :root{--bg:#070b14;--card:#111827;--inp:#1e293b;--pri:#3b82f6;--gold:#f59e0b;--green:#10b981;--red:#ef4444;--txt:#f8fafc;--mut:#94a3b8}
+  *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif;-webkit-tap-highlight-color:transparent}
+  body{background:var(--bg);color:var(--txt);padding-bottom:76px}
+  .hero-banner{background:radial-gradient(circle at top right,#1d4ed8,#0f172a 65%,#070b14);padding:16px;border-bottom:1px solid #1e3a8a}
+  .hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .app-icon{width:46px;height:46px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:flex;justify-content:center;align-items:center;font-size:24px;box-shadow:0 4px 15px rgba(59,130,246,.45);flex-shrink:0}
+  .pro-badge{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000;font-weight:800;font-size:11px;padding:7px 11px;border-radius:20px;border:none;cursor:pointer;white-space:nowrap}
+  .install-bar{margin-top:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:8px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+  .container{max-width:540px;margin:0 auto;padding:14px}
+  .tab-bar{display:flex;gap:6px;margin-bottom:14px}
+  .tab-btn{flex:1;background:var(--card);border:1px solid #1f2937;color:var(--mut);padding:10px 6px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+  .tab-btn.active{background:var(--pri);color:#fff;border-color:var(--pri)}
+  .section{display:none}.section.active{display:block}
+  .card{background:var(--card);border:1px solid #1f2937;border-radius:14px;padding:15px;margin-bottom:12px}
+  .timer-display{font-size:52px;font-weight:900;text-align:center;color:#fff;margin:12px 0;font-variant-numeric:tabular-nums;text-shadow:0 0 20px rgba(59,130,246,.4)}
+  label{display:block;font-size:12px;color:var(--mut);margin-top:8px;margin-bottom:4px}
+  input,select{width:100%;padding:11px;border-radius:9px;border:1px solid #334155;background:var(--inp);color:#fff;font-size:14px;outline:none}
+  .btn{width:100%;padding:12px;border-radius:10px;border:none;font-weight:800;font-size:14px;margin-top:10px;cursor:pointer}
+  .btn-pri{background:var(--pri);color:#fff}.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#000}.btn-sec{background:#1e293b;color:#fff}
+  .task-row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #1f2937;font-size:13px}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:100;display:none;justify-content:center;align-items:center;padding:14px}
+  .modal-box{background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:18px;width:100%;max-width:420px;text-align:center}
+  .plan-row{display:flex;gap:8px;margin:10px 0}.plan-card{flex:1;background:var(--inp);border:2px solid #334155;border-radius:10px;padding:10px;cursor:pointer}.plan-card.selected{border-color:var(--gold);background:#261e12}
+  .pix-box{background:#070b14;border:1px dashed var(--gold);padding:8px;border-radius:8px;font-family:monospace;font-size:11px;color:var(--gold);margin:8px 0;word-break:break-all;max-height:54px;overflow-y:auto}
+</style>
+</head>
+<body>
+<div class="hero-banner">
+  <div class="hero-top">
+    <div style="display:flex;align-items:center;gap:10px">
+      <div class="app-icon">🎯</div>
+      <div>
+        <h1 style="font-size:16px;font-weight:900;color:#fff">Foco & Estudos 2026</h1>
+        <p style="font-size:11px;color:#93c5fd" id="status-sub">Versão Gratuita • Pomodoro & ENEM</p>
+      </div>
+    </div>
+    <button class="pro-badge" id="top-pro-btn" onclick="openProModal()">👑 SEJA PRO</button>
+  </div>
+  <div class="install-bar">
+    <span>📲 Instalar ícone do app na tela inicial</span>
+    <button style="background:#2563eb;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:11px;font-weight:700" onclick="installPWA()">Instalar App</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="openTab('pomo',this)">⏱️ Pomodoro</button>
+    <button class="tab-btn" onclick="openTab('enem',this)">🎓 Nota ENEM</button>
+    <button class="tab-btn" onclick="openTab('metas',this)">✅ Matérias</button>
+  </div>
+
+  <!-- ABA 1: CRONÔMETRO POMODORO -->
+  <div id="tab-pomo" class="section active">
+    <div class="card">
+      <div style="display:flex;gap:6px">
+        <button class="btn btn-sec" style="margin:0;padding:8px;font-size:12px" onclick="setTimer(25)">Foco 25m</button>
+        <button class="btn btn-sec" style="margin:0;padding:8px;font-size:12px" onclick="setTimer(5)">Pausa 5m</button>
+        <button class="btn btn-sec" style="margin:0;padding:8px;font-size:12px" onclick="setCustomTimer()">👑 50m Pro</button>
+      </div>
+      <div class="timer-display" id="timer-txt">25:00</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-pri" id="start-btn" onclick="toggleTimer()">▶️ Iniciar Foco</button>
+        <button class="btn btn-sec" style="width:auto;padding:12px 16px" onclick="resetTimer()">🔄</button>
+      </div>
+      <p style="text-align:center;font-size:12px;color:var(--mut);margin-top:10px">Sessões concluídas hoje: <strong style="color:#60a5fa" id="pomo-count">0</strong></p>
+    </div>
+  </div>
+
+  <!-- ABA 2: SIMULADOR DE NOTA ENEM -->
+  <div id="tab-enem" class="section">
+    <div class="card">
+      <h2 style="font-size:15px;margin-bottom:6px">Calculadora de Média ENEM 2026</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div><label>Linguagens</label><input type="number" id="n-ling" placeholder="620"></div>
+        <div><label>Humanas</label><input type="number" id="n-hum" placeholder="650"></div>
+        <div><label>Natureza</label><input type="number" id="n-nat" placeholder="600"></div>
+        <div><label>Matemática</label><input type="number" id="n-mat" placeholder="710"></div>
+      </div>
+      <label>Redação</label><input type="number" id="n-red" placeholder="880">
+      <button class="btn btn-pri" onclick="calcEnem()">Calcular Média Geral</button>
+      <div id="enem-res" style="display:none;margin-top:12px;padding:12px;background:#0b1324;border:1px solid #3b82f6;border-radius:10px;text-align:center"></div>
+    </div>
+  </div>
+
+  <!-- ABA 3: PLANNER DE MATÉRIAS E REVISÕES -->
+  <div id="tab-metas" class="section">
+    <div class="card">
+      <label>Matéria ou Tópico de Revisão</label>
+      <div style="display:flex;gap:8px">
+        <input type="text" id="task-inp" placeholder="Ex: Regra de 3, Redação...">
+        <button class="btn btn-pri" style="width:auto;margin:0;padding:0 16px" onclick="addTask()">+</button>
+      </div>
+      <div id="task-list" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PRO (MENSAL R$ 5,90 OU VITALÍCIO R$ 12,90) -->
+<div class="modal" id="pro-modal">
+  <div class="modal-box">
+    <h3 style="color:var(--gold);margin-bottom:4px">👑 Desbloquear Estudos Pro</h3>
+    <p style="font-size:12px;color:var(--mut)">Libere ciclos de 50 min, matérias ilimitadas no planner e diagnóstico de aprovação.</p>
+    <div class="plan-row">
+      <div class="plan-card selected" id="plan-mensal" onclick="selectPlan('mensal')"><strong style="font-size:13px">📅 Mensal (30d)</strong><br><span style="color:#60a5fa;font-weight:900;font-size:16px">R$ 5,90</span></div>
+      <div class="plan-card" id="plan-vitalicio" onclick="selectPlan('vitalicio')"><strong style="font-size:13px">♾️ Vitalício</strong><br><span style="color:var(--gold);font-weight:900;font-size:16px">R$ 12,90</span></div>
+    </div>
+    <p style="font-size:11px;color:var(--mut)">1. Copie o <strong>Pix Copia e Cola Oficial Nubank</strong>:</p>
+    <div class="pix-box" id="pix-brcode"></div>
+    <button class="btn btn-gold" style="margin-top:4px" onclick="copyPix()">📋 COPIAR PIX COPIA E COLA</button>
+    <p style="font-size:11px;color:var(--mut);margin-top:10px">2. Cole o <strong>ID da Transação (código E2E do comprovante)</strong>:</p>
+    <input type="text" id="e2e-code" placeholder="Ex: E182361202026..." style="margin-top:4px;font-size:12px">
+    <button class="btn btn-pri" onclick="activatePro()">✅ VALIDAR E LIBERAR</button>
+    <button class="btn btn-sec" onclick="closeProModal()">Fechar</button>
+  </div>
+</div>
+<script>
+const PIX_KEY = "13701527601";
+let currentPlan = "mensal", deferredPrompt = null, timerSec = 25 * 60, timerRunning = false, timerInt = null, baseMin = 25;
+let state = { proUntil: 0, usedE2E: new Array(), pomos: 0, tasks: new Array() };
+
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; });
+function installPWA() {
+  if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+  else alert("Para instalar o ícone na tela:\n1. Toque nos 3 pontinhos (⋮) do navegador.\n2. Selecione 'Adicionar à tela inicial' ou 'Instalar aplicativo'.");
+}
+
+function loadState() {
+  const s = localStorage.getItem("foco_estudos_v1");
+  if (s) { try { Object.assign(state, JSON.parse(s)); } catch (e) {} }
+  updateProStatus(); renderTasks(); document.getElementById("pomo-count").textContent = state.pomos;
+}
+function saveState() { localStorage.setItem("foco_estudos_v1", JSON.stringify(state)); }
+function isPro() { return state.proUntil === -1 || Date.now() < state.proUntil; }
+
+function updateProStatus() {
+  const active = isPro();
+  if (state.proUntil === -1) {
+    document.getElementById("status-sub").textContent = "👑 Assinatura Vitalícia Ativa";
+    document.getElementById("top-pro-btn").textContent = "👑 VITALÍCIO";
+  } else if (active) {
+    const d = Math.ceil((state.proUntil - Date.now()) / 86400000);
+    document.getElementById("status-sub").textContent = "👑 Plano Mensal (" + d + " dias restantes)";
+    document.getElementById("top-pro-btn").textContent = "👑 PRO ATIVO";
+  }
+}
+
+function openTab(id, btn) {
+  document.querySelectorAll(".section").forEach(el => el.classList.remove("active"));
+  document.querySelectorAll(".tab-btn").forEach(el => el.classList.remove("active"));
+  document.getElementById("tab-" + id).classList.add("active");
+  btn.classList.add("active");
+}
+
+function updateTimerDisplay() {
+  const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+  const s = String(timerSec % 60).padStart(2, "0");
+  document.getElementById("timer-txt").textContent = m + ":" + s;
+}
+function setTimer(min) { clearInterval(timerInt); timerRunning = false; baseMin = min; timerSec = min * 60; document.getElementById("start-btn").textContent = "▶️ Iniciar Foco"; updateTimerDisplay(); }
+function setCustomTimer() { if (!isPro()) { openProModal(); return; } setTimer(50); }
+function resetTimer() { setTimer(baseMin); }
+function toggleTimer() {
+  if (timerRunning) { clearInterval(timerInt); timerRunning = false; document.getElementById("start-btn").textContent = "▶️ Continuar"; return; }
+  timerRunning = true; document.getElementById("start-btn").textContent = "⏸️ Pausar";
+  timerInt = setInterval(() => {
+    timerSec--; updateTimerDisplay();
+    if (timerSec <= 0) {
+      clearInterval(timerInt); timerRunning = false;
+      if (baseMin >= 25) { state.pomos++; document.getElementById("pomo-count").textContent = state.pomos; saveState(); }
+      alert("🎉 Ciclo concluído! Hora de descansar ou revisar."); resetTimer();
+    }
+  }, 1000);
+}
+
+function calcEnem() {
+  const l = parseFloat(document.getElementById("n-ling").value) || 0;
+  const h = parseFloat(document.getElementById("n-hum").value) || 0;
+  const n = parseFloat(document.getElementById("n-nat").value) || 0;
+  const m = parseFloat(document.getElementById("n-mat").value) || 0;
+  const r = parseFloat(document.getElementById("n-red").value) || 0;
+  if (!l && !h && !n && !m && !r) return alert("Preencha suas notas!");
+  const media = (l + h + n + m + r) / 5;
+  const box = document.getElementById("enem-res"); box.style.display = "block";
+  const diag = isPro() ? '<p style="font-size:12px;color:#93c5fd;margin-top:6px">' + (media >= 720 ? "🔥 Nota competitiva para cursos de alta concorrência (Medicina/Direito/Engenharia)." : media >= 620 ? "✅ Boa média para SISU e ProUni em diversas universidades!" : "📚 Foque em aumentar Redação e Matemática para subir sua média rapidamente.") + '</p>' : '<p style="font-size:11px;color:#fbbf24;margin-top:6px">👑 Seja Pro para ver o diagnóstico de aprovação SISU/ProUni.</p>';
+  box.innerHTML = '<small style="color:#94a3b8">Média Simples ENEM</small><div style="font-size:28px;font-weight:900;color:#10b981">' + media.toFixed(1) + '</div>' + diag;
+}
+
+function addTask() {
+  if (!isPro() && state.tasks.length >= 3) { alert("Limite de 3 matérias na versão gratuita! Assine o Pro para planner ilimitado."); openProModal(); return; }
+  const txt = document.getElementById("task-inp").value.trim();
+  if (!txt) return;
+  state.tasks.push({ txt, done: false }); document.getElementById("task-inp").value = "";
+  saveState(); renderTasks();
+}
+function toggleTask(i) { state.tasks.at(i).done = !state.tasks.at(i).done; saveState(); renderTasks(); }
+function delTask(i) { state.tasks.splice(i, 1); saveState(); renderTasks(); }
+function renderTasks() {
+  const list = document.getElementById("task-list");
+  list.innerHTML = state.tasks.length ? "" : '<p style="font-size:12px;color:#64748b;text-align:center;margin-top:8px">Nenhuma matéria adicionada.</p>';
+  state.tasks.forEach((t, i) => {
+    const row = document.createElement("div"); row.className = "task-row";
+    row.innerHTML = '<span style="cursor:pointer;' + (t.done ? 'text-decoration:line-through;color:#64748b' : '') + '" onclick="toggleTask(' + i + ')">' + (t.done ? '✅ ' : '⬜ ') + t.txt + '</span><b style="color:#ef4444;cursor:pointer" onclick="delTask(' + i + ')">✕</b>';
+    list.appendChild(row);
+  });
+}
+
+function crc16CCITT(str) {
+  let crc = 0xFFFF;
+  for (let i = 0; i < str.length; i++) {
+    crc ^= str.charCodeAt(i) << 8;
+    for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? ((crc << 1) ^ 0x1021) & 0xFFFF : (crc << 1) & 0xFFFF;
+  }
+  return crc.toString(16).toUpperCase().padStart(4, "0");
+}
+function generatePixBRCode(amt) {
+  const g = "0014br.gov.bcb.pix", k = "01" + String(PIX_KEY.length).padStart(2, "0") + PIX_KEY;
+  const m = "26" + String(g.length + k.length).padStart(2, "0") + g + k;
+  const a = amt.toFixed(2), af = "54" + String(a.length).padStart(2, "0") + a;
+  const p = "000201" + m + "520400005303986" + af + "5802BR5912FOCO ESTUDOS6009SAO PAULO62070503***6304";
+  return p + crc16CCITT(p);
+}
+function openProModal() { selectPlan(currentPlan); document.getElementById("pro-modal").style.display = "flex"; }
+function closeProModal() { document.getElementById("pro-modal").style.display = "none"; }
+function selectPlan(p) {
+  currentPlan = p;
+  document.getElementById("plan-mensal").classList.toggle("selected", p === "mensal");
+  document.getElementById("plan-vitalicio").classList.toggle("selected", p === "vitalicio");
+  document.getElementById("pix-brcode").textContent = generatePixBRCode(p === "mensal" ? 5.90 : 12.90);
+}
+function copyPix() { navigator.clipboard.writeText(document.getElementById("pix-brcode").textContent); alert("Pix Copia e Cola Oficial Nubank copiado!"); }
+function activatePro() {
+  const code = document.getElementById("e2e-code").value.trim().toUpperCase();
+  if (!code) return alert("Cole o ID da Transação (código E2E) do comprovante Nubank!");
+  if (state.usedE2E.includes(code)) return alert("Este comprovante já foi utilizado!");
+  if (code.startsWith("E") && code.length >= 25) {
+    state.usedE2E.push(code);
+    state.proUntil = currentPlan === "mensal" ? (Date.now() + 30 * 86400000) : -1;
+    saveState(); updateProStatus(); closeProModal();
+    alert(currentPlan === "mensal" ? "🎉 Plano Mensal Pro ativado por 30 dias!" : "🎉 Acesso Vitalício Pro ativado para sempre!");
+  } else alert("Código inválido. Copie o 'ID da transação' que começa com E no comprovante do Nubank.");
+}
+window.addEventListener("load", loadState);
+</script>
+</body>
+</html>
